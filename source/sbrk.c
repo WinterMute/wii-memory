@@ -26,9 +26,8 @@ void* _sbrk_r( struct _reent *ptr, ptrdiff_t incr)
 	static char *mem2_start = NULL;
 #endif
 
-    s_log_count += snprintf(s_log_buffer + s_log_count, sizeof(s_log_buffer) - s_log_count,
-                            "%s: incr %d, MEM1: %p-%p, MEM2: %p-%p\n",
-                            __func__, incr, SYS_GetArenaLo(), SYS_GetArenaHi(), SYS_GetArena2Lo(), SYS_GetArena2Hi());
+    kprintf( "%s: incr %d, MEM1: %p-%p, MEM2: %p-%p\n",
+             __func__, incr, SYS_GetArenaLo(), SYS_GetArenaHi(), SYS_GetArena2Lo(), SYS_GetArena2Hi());
 	_CPU_ISR_Disable(level);
 #if defined(HW_RVL)
 	if(MALLOC_MEM2) {
